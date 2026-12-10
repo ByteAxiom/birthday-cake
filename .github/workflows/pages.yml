@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -23,6 +24,8 @@ jobs:
     steps:
       - name: Check out site
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload static site
